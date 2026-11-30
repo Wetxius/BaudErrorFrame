@@ -2,7 +2,7 @@
 ## Title: Baud Error Frame
 ## Notes: Improved error reporting
 ## Author: Baudzilla, wolftankk, Affli
-## Version: 1.9
+## Version: 1.9.1
 
 ## Category-enUS: Development Tools
 ## Category-deDE: Entwicklungstools
