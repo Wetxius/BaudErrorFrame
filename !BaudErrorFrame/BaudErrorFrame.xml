@@ -185,7 +185,7 @@
 						</Layers>
 						<Scripts>
 							<OnLoad>
-								getglobal(self:GetName().."Texture"):SetVertexColor(0.5, 0.5, 0)
+								_G[self:GetName().."Texture"]:SetVertexColor(0.5, 0.5, 0)
 							</OnLoad>
 						</Scripts>
 					</Frame>
@@ -271,7 +271,7 @@
 							<OnLoad>
 								ScrollFrame_OnLoad(self)
 								self.scrollBarHideable = 1
-								getglobal(self:GetName().."ScrollBar"):Hide()
+								_G[self:GetName().."ScrollBar"]:Hide()
 							</OnLoad>
 						</Scripts>
 					</ScrollFrame>
