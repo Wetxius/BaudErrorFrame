@@ -1,0 +1,8 @@
+package-as: !BaudErrorFrame
+
+move-folders:
+    !BaudErrorFrame/!BaudErrorFrame: !BaudErrorFrame
+
+ignore:
+  - .github/*
+  - README.md
