@@ -79,7 +79,14 @@ function BaudErrorFrameShowError(Error)
 	end
 end
 
+-- Addons can't compare, color or show secret text, so keep a note instead
+local function ReadableText(Text, Note)
+	if issecretvalue and issecretvalue(Text) then return Note end
+	return Text
+end
+
 function BaudErrorFrameAdd(Error, Retrace)
+	Error = ReadableText(Error, "Error text hidden by the game (secret value)")
 	for Key, Value in pairs(ErrorList) do
 		if Value.Error == Error then
 			if Value.Count < 99 then
@@ -94,7 +101,8 @@ function BaudErrorFrameAdd(Error, Retrace)
 	else
 		tinsert(QueueError, Error)
 	end
-	tinsert(ErrorList, {Error = Error, Count = 1, Stack = debugstack(Retrace)})
+	local Stack = ReadableText(debugstack(Retrace), "Call stack hidden by the game (secret value)")
+	tinsert(ErrorList, {Error = Error, Count = 1, Stack = Stack})
 	BaudErrorFrameMinimapCount:SetText(getn(ErrorList))
 	BaudErrorFrameMinimapButton:Show()
 	BaudErrorFrameScrollBar_Update()
